@@ -5,7 +5,7 @@
 
   /* ================= CONFIGURAÇÃO (preencha antes de publicar) ================= */
   var CHECKOUT_URL = "";                                  // link do checkout Hotmart do pacote
-  var OFERTA_FIM = new Date("2026-11-30T23:59:59-03:00"); // fim real da Black Friday
+  var OFERTA_FIM = new Date("2026-12-20T23:59:59-03:00"); // fim real da Black Friday
   var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "bf-2026-5-livros" };
   /* ============================================================================ */
 
@@ -39,7 +39,7 @@
     $$(".js-faltam").forEach(function (el) { el.textContent = "Black Friday encerrada"; });
   } else {
     var dias = Math.ceil((OFERTA_FIM - agora) / 86400000);
-    var texto = dias <= 1 ? "último dia: até 23h59" : "faltam " + dias + " dias · até 30/11";
+    var texto = dias <= 1 ? "último dia: até 23h59" : "faltam " + dias + " dias · até 20/12";
     $$(".js-faltam").forEach(function (el) { el.textContent = texto; });
   }
 
