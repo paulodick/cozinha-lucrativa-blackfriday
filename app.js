@@ -6,7 +6,7 @@
   /* ================= CONFIGURAÇÃO (preencha antes de publicar) ================= */
   var CHECKOUT = {
     combo:   "https://pay.wiapy.com/fejhjrEwQkKo",   // checkout Wiapy · Natal Lucrativo (5 livros + planilha) · R$ 97
-    premium: ""    // link do checkout Wiapy · Premium Natal · R$ 147
+    premium: "https://pay.wiapy.com/swDxWG22wQ"    // checkout Wiapy · Premium Natal (5 livros + Encomendas de Natal) · R$ 147
   };
   var NATAL_FIM     = new Date("2026-12-24T23:59:59-03:00"); // fim da fase Natal
   var REVEILLON_FIM = new Date("2027-01-01T23:59:59-03:00"); // fim da fase "última chance"
