@@ -1,46 +1,82 @@
-/* Black Friday · Cozinha Lucrativa — comportamento próprio da página
+/* Natal Lucrativo · Cozinha Lucrativa — comportamento próprio da página
    (o motor sites-incriveis.js cuida das revelações, trilho, contadores e fundo) */
 (function () {
   "use strict";
 
   /* ================= CONFIGURAÇÃO (preencha antes de publicar) ================= */
-  var CHECKOUT_URL = "";                                  // link do checkout Hotmart do pacote
-  var OFERTA_FIM = new Date("2026-12-20T23:59:59-03:00"); // fim real da Black Friday
-  var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "bf-2026-5-livros" };
+  var CHECKOUT = {
+    combo:   "",   // link do checkout Wiapy · Combo 5 livros · R$ 97
+    premium: ""    // link do checkout Wiapy · Premium Natal · R$ 147
+  };
+  var NATAL_FIM     = new Date("2026-12-24T23:59:59-03:00"); // fim da fase Natal
+  var REVEILLON_FIM = new Date("2027-01-01T23:59:59-03:00"); // fim da fase "última chance"
+  var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "natal-2026" };
   /* ============================================================================ */
 
   var doc = document;
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var brl = function (v) { return "R$\u00A0" + v.toFixed(2).replace(".", ","); };
+  var brl = function (v) { return "R$ " + v.toFixed(2).replace(".", ","); };
   var $ = function (s, ctx) { return (ctx || doc).querySelector(s); };
   var $$ = function (s, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(s)); };
 
-  /* ---------- botões de compra ---------- */
-  function montarCheckout(local) {
-    var url = new URL(CHECKOUT_URL);
+  /* ---------- botões de compra (Wiapy) ---------- */
+  function montarCheckout(base, local) {
+    var url = new URL(base);
     var atual = new URLSearchParams(window.location.search);
     Object.keys(UTM_PADRAO).forEach(function (k) { url.searchParams.set(k, atual.get(k) || UTM_PADRAO[k]); });
-    ["utm_content", "utm_term", "src"].forEach(function (k) { if (atual.get(k)) url.searchParams.set(k, atual.get(k)); });
+    ["utm_content", "utm_term"].forEach(function (k) { if (atual.get(k)) url.searchParams.set(k, atual.get(k)); });
     if (!atual.get("utm_content")) url.searchParams.set("utm_content", local);
-    url.searchParams.set("sck", atual.get("sck") || "bf26-" + local);
     return url.toString();
   }
-  if (CHECKOUT_URL) {
-    $$(".js-comprar").forEach(function (a) { a.href = montarCheckout(a.dataset.local || "pagina"); });
-  } else {
-    console.info("[Cozinha Lucrativa] CHECKOUT_URL vazio: os botões levam ao fechamento da página.");
+  $$(".js-checkout").forEach(function (a) {
+    var base = CHECKOUT[a.dataset.oferta];
+    if (base) { a.href = montarCheckout(base, a.dataset.local || "pagina"); }
+    else { console.info("[Cozinha Lucrativa] checkout '" + a.dataset.oferta + "' vazio: o botão fica na seção de ofertas."); }
+  });
+
+  /* ---------- fases da campanha: Natal → última chance → encerrada ---------- */
+  var agora = new Date();
+  var fase = agora <= NATAL_FIM ? "natal" : (agora <= REVEILLON_FIM ? "reveillon" : "encerrada");
+  doc.documentElement.dataset.fase = fase;
+  var fimAtual = fase === "natal" ? NATAL_FIM : REVEILLON_FIM;
+
+  if (fase === "reveillon") {
+    var tf = $(".js-titulo-fase");
+    if (tf) tf.textContent = "Última chance: comece 2027 vendendo o que você já faz bem.";
+    $$(".js-prazo-curto").forEach(function (el) { el.textContent = "última chance até 01/01, 23h59"; });
+    var rot = $(".js-contagem-rotulo"); if (rot) rot.textContent = "Última chance: a oferta termina em";
+    var dat = $(".js-contagem-data"); if (dat) dat.textContent = "1º de janeiro, 23h59 (Brasília)";
+    var rod = $(".js-prazo-rodape"); if (rod) rod.textContent = "Oferta válida até 01/01/2027, às 23h59, horário de Brasília.";
   }
 
-  /* ---------- prazo real ---------- */
-  var agora = new Date();
-  if (agora > OFERTA_FIM) {
-    $$(".js-aberta").forEach(function (el) { el.hidden = true; });
-    $$(".js-encerrada").forEach(function (el) { el.hidden = false; });
-    $$(".js-faltam").forEach(function (el) { el.textContent = "Black Friday encerrada"; });
-  } else {
-    var dias = Math.ceil((OFERTA_FIM - agora) / 86400000);
-    var texto = dias <= 1 ? "último dia: até 23h59" : "faltam " + dias + " dias · até 20/12";
-    $$(".js-faltam").forEach(function (el) { el.textContent = texto; });
+  function textoFaltam() {
+    if (fase === "encerrada") return "Cozinha Lucrativa";
+    var dias = Math.ceil((fimAtual - new Date()) / 86400000);
+    var ate = fase === "natal" ? "até 24/12" : "até 01/01";
+    return dias <= 1 ? "último dia: até 23h59" : "faltam " + dias + " dias · " + ate;
+  }
+  $$(".js-faltam").forEach(function (el) { el.textContent = textoFaltam(); });
+
+  /* ---------- contagem regressiva real ---------- */
+  var contagem = $(".js-contagem");
+  if (contagem) {
+    if (fase === "encerrada") { contagem.hidden = true; }
+    else {
+      var dois = function (n) { return (n < 10 ? "0" : "") + n; };
+      var cd = { d: $(".js-cd-d"), h: $(".js-cd-h"), m: $(".js-cd-m"), s: $(".js-cd-s") };
+      var relogio;
+      var tique = function () {
+        var resta = Math.max(0, fimAtual - new Date());
+        var seg = Math.floor(resta / 1000);
+        cd.d.textContent = dois(Math.floor(seg / 86400));
+        cd.h.textContent = dois(Math.floor(seg % 86400 / 3600));
+        cd.m.textContent = dois(Math.floor(seg % 3600 / 60));
+        cd.s.textContent = dois(seg % 60);
+        if (resta === 0 && relogio) { clearInterval(relogio); }
+      };
+      tique();
+      relogio = setInterval(tique, 1000);
+    }
   }
 
   /* ---------- vídeos da Denise ---------- */
@@ -215,7 +251,7 @@
         }
         ultimoN = n;
       }
-      if (p >= 0.68) setTitulo("Na Black Friday, os 5 saem por R$\u00A097.");
+      if (p >= 0.68) setTitulo("No Natal Lucrativo, os 5 saem por R$\u00A097.");
       else if (n === N) setTitulo("Os 5 separados: R$\u00A0235.");
       else if (n > 0) setTitulo("Separados, eles vão somando…");
       else setTitulo("Cada livro custa R$\u00A047.");
@@ -260,7 +296,7 @@
     var visiveis = new Set();
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
-      barra.classList.toggle("ativa", visiveis.size === 0 && new Date() <= OFERTA_FIM);
+      barra.classList.toggle("ativa", visiveis.size === 0 && fase !== "encerrada");
     });
     [".abertura", ".js-pico", ".fechamento", ".js-cupom"].forEach(function (s) { var el = $(s); if (el) io.observe(el); });
   }

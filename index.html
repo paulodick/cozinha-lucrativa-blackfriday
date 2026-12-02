@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black Friday Cozinha Lucrativa · 5 livros por R$&nbsp;97</title>
-<meta name="description" content="Os 5 e-books da Cozinha Lucrativa por R$&nbsp;97 na Black Friday: 25 receitas em gramas, com custo por unidade, preço calculado e mensagens prontas de WhatsApp. Até 20/12/2026.">
-<meta property="og:title" content="Black Friday Cozinha Lucrativa · 5 livros por R$&nbsp;97">
-<meta property="og:description" content="Separados, R$&nbsp;235. No pacote de Black Friday, R$&nbsp;97. Doces, massas, salgados, potes e pães.">
+<title>Natal Lucrativo · Cozinha Lucrativa · 5 livros por R$&nbsp;97</title>
+<meta name="description" content="Em dezembro, todo mundo encomenda. Os 5 livros da Cozinha Lucrativa por R$&nbsp;97, ou R$&nbsp;147 com o e-book novo de Encomendas de Natal: receitas em gramas, preço calculado e mensagem pronta de WhatsApp.">
+<meta property="og:title" content="Natal Lucrativo · Em dezembro, todo mundo encomenda. Você sabe quanto cobrar?">
+<meta property="og:description" content="Os 5 livros da Cozinha Lucrativa por R$&nbsp;97. Com o e-book de Encomendas de Natal, R$&nbsp;147. Até 24/12.">
+<meta property="og:image" content="assets/fotos/denise-caixinha.jpg">
 <meta name="theme-color" content="#F3EBDD">
-<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sites-incriveis.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="natal.css">
 <script src="sites-incriveis.js" defer></script>
 <script src="app.js" defer></script>
 <!-- Meta Pixel · Pixel Cozinha Lucrativa -->
@@ -21,11 +22,11 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1686213249818535');
 fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'Cozinha Lucrativa - 5 livros',content_category:'ebooks'});
-/* clique em qualquer botão de compra (leva à Hotmart) = início de finalização de compra */
+fbq('track','ViewContent',{content_name:'Natal Lucrativo',content_category:'ebooks',currency:'BRL',value:97});
+/* clique num botão que leva ao checkout da Wiapy = início de finalização de compra */
 document.addEventListener('click',function(ev){
-  var a=ev.target.closest&&ev.target.closest('.js-comprar');
-  if(a&&window.fbq){fbq('track','InitiateCheckout',{content_name:'Cozinha Lucrativa - 5 livros',content_category:'ebooks',currency:'BRL'});}
+  var a=ev.target.closest&&ev.target.closest('.js-checkout');
+  if(a&&window.fbq){fbq('track','InitiateCheckout',{content_name:a.dataset.oferta==='premium'?'Natal Lucrativo - Premium':'Natal Lucrativo - Combo',content_category:'ebooks',currency:'BRL',value:a.dataset.oferta==='premium'?147:97});}
 },true);
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1686213249818535&ev=PageView&noscript=1"/></noscript>
@@ -33,38 +34,38 @@ document.addEventListener('click',function(ev){
 </head>
 <body>
 
-<a class="pular" href="#oferta">Ir direto para a oferta</a>
+<a class="pular" href="#ofertas">Ir direto para as ofertas</a>
 
 <!-- faixa de feira -->
-<div class="faixa" aria-label="Black Friday: 5 livros por R$&nbsp;97 até 20 de dezembro">
+<div class="faixa" aria-label="Natal Lucrativo: 5 livros por R$&nbsp;97, encomendas até 24 de dezembro">
   <div class="faixa-trilho" aria-hidden="true">
-    <span>Black Friday</span><span>5 livros por R$&nbsp;97</span><span class="js-faltam">até 20/12, 23h59</span><span>garantia de 7 dias</span>
-    <span>Black Friday</span><span>5 livros por R$&nbsp;97</span><span class="js-faltam">até 20/12, 23h59</span><span>garantia de 7 dias</span>
-    <span>Black Friday</span><span>5 livros por R$&nbsp;97</span><span class="js-faltam">até 20/12, 23h59</span><span>garantia de 7 dias</span>
+    <span>Natal Lucrativo</span><span>5 livros por R$&nbsp;97</span><span class="js-faltam">até 24/12, 23h59</span><span>novo e-book de Natal</span>
+    <span>Natal Lucrativo</span><span>5 livros por R$&nbsp;97</span><span class="js-faltam">até 24/12, 23h59</span><span>novo e-book de Natal</span>
+    <span>Natal Lucrativo</span><span>5 livros por R$&nbsp;97</span><span class="js-faltam">até 24/12, 23h59</span><span>novo e-book de Natal</span>
   </div>
 </div>
 
-<!-- CENA 1 · ETIQUETA -->
+<!-- CENA 1 · ABERTURA -->
 <header class="abertura" data-fx-fundo="#F3EBDD" data-fx-tinta="#221B14">
   <div class="abertura-texto">
-    <p class="marca">Cozinha Lucrativa</p>
-    <h1 data-fx="palavras">Os 5 livros de quem cozinha para vender.</h1>
-    <p class="abertura-sub" data-fx="subir" data-fx-atraso="500">Doces, massas, salgados, potes e pães: 25 receitas em gramas, com custo por unidade, preço calculado e mensagem pronta de WhatsApp.</p>
+    <p class="marca">Cozinha Lucrativa · Natal</p>
+    <h1 data-fx="palavras" class="js-titulo-fase">Em dezembro, todo mundo encomenda. Você sabe quanto cobrar?</h1>
+    <p class="abertura-sub" data-fx="subir" data-fx-atraso="500">Os 5 livros da Cozinha Lucrativa e um e-book novo de Encomendas de Natal: receitas em gramas, com custo por unidade, preço calculado e mensagem pronta de WhatsApp para pegar pedido até a ceia.</p>
 
     <div class="preco-abertura" data-fx="subir" data-fx-atraso="700">
       <p class="de">Separados <s>R$&nbsp;235</s></p>
       <p class="por"><span class="moeda">R$</span>97</p>
-      <p class="por-legenda">os 5 livros · R$&nbsp;19,40 por livro</p>
+      <p class="por-legenda">os 5 livros · ou R$&nbsp;147 com o e-book de Natal</p>
     </div>
 
     <div class="acoes" data-fx="subir" data-fx-atraso="850">
-      <a class="botao js-comprar" data-local="abertura" href="#oferta">Quero os 5 livros por R$&nbsp;97</a>
-      <p class="garantia-mini">Garantia de 7 dias pela Hotmart · válido até 20/12, 23h59</p>
+      <a class="botao" data-local="abertura" href="#ofertas">Quero vender neste Natal</a>
+      <p class="garantia-mini">Garantia de 7 dias · <span class="js-prazo-curto">oferta até 24/12, 23h59</span></p>
     </div>
   </div>
 
   <figure class="abertura-video" data-fx="direita" data-fx-atraso="300">
-    <div class="adesivo adesivo-abertura" aria-hidden="true"><small>Black Friday</small><span>−59%</span><small>de desconto</small></div>
+    <div class="adesivo adesivo-abertura adesivo-natal" aria-hidden="true"><small>Novo</small><span>Natal</span><small>e-book</small></div>
     <div class="quadro-video">
       <video class="js-video" src="assets/videos/denise-prova.mp4" poster="assets/videos/denise-prova.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo: Denise fala sobre a Cozinha Lucrativa"></video>
       <button class="som js-som" type="button" aria-pressed="false"><span class="som-icone" aria-hidden="true"></span><span class="som-texto">Ouvir a Denise</span></button>
@@ -77,7 +78,7 @@ document.addEventListener('click',function(ev){
 <section class="olhometro" id="teste" data-fx-fundo="#FBF6EC" data-fx-tinta="#221B14" aria-labelledby="teste-titulo">
   <div class="olho-cabeca">
     <p class="rotulo" data-fx="surgir">Teste do olhômetro · 10 segundos</p>
-    <h2 id="teste-titulo" data-fx="subir">Essa caixinha sai da sua cozinha amanhã. Por quanto você vende?</h2>
+    <h2 id="teste-titulo" data-fx="subir">Essa caixinha sai da sua cozinha amanhã, de presente de Natal. Por quanto você vende?</h2>
   </div>
 
   <div class="olho-grade">
@@ -99,9 +100,9 @@ document.addEventListener('click',function(ev){
         <rect x="78" y="74" width="264" height="192" rx="8" fill="#F6EEE2" opacity=".55" stroke="#A9825A" stroke-width="1.5"/>
         <g class="js-brigadeiros"></g>
         <path d="M90 82 L150 82 L100 150 Z" fill="#fff" opacity=".22"/>
-        <rect x="196" y="40" width="28" height="260" fill="#F3EBDD" opacity=".9"/>
-        <path d="M210 40 c-30 -26 -64 -18 -48 4 c10 12 34 8 48 -4 Z M210 40 c30 -26 64 -18 48 4 c-10 12 -34 8 -48 -4 Z" fill="#F3EBDD" stroke="#D9CDB8" stroke-width="1.5"/>
-        <circle cx="210" cy="40" r="8" fill="#EADFCB"/>
+        <rect x="196" y="40" width="28" height="260" fill="#B5360F" opacity=".92"/>
+        <path d="M210 40 c-30 -26 -64 -18 -48 4 c10 12 34 8 48 -4 Z M210 40 c30 -26 64 -18 48 4 c-10 12 -34 8 -48 -4 Z" fill="#B5360F" stroke="#8A2E1D" stroke-width="1.5"/>
+        <circle cx="210" cy="40" r="8" fill="#8A2E1D"/>
         <g transform="translate(300 250) rotate(-8)">
           <rect x="-46" y="-16" width="92" height="32" rx="3" fill="#FBF6EC" stroke="#221B14" stroke-width="1.2"/>
           <text x="0" y="5" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="#221B14">4 un · 15 g cada</text>
@@ -116,7 +117,7 @@ document.addEventListener('click',function(ev){
         <li>Leite condensado, creme de leite, manteiga e cacau 50%</li>
         <li>Granulado nobre tipo split para enrolar</li>
         <li>Forminha plissada nº 4 em cada um</li>
-        <li>Caixa kraft com visor e fita</li>
+        <li>Caixa kraft com visor e fita vermelha</li>
         <li>Seu tempo: 1 hora de trabalho para o lote de 25</li>
       </ul>
 
@@ -157,21 +158,37 @@ document.addEventListener('click',function(ev){
         <div><dt>Preço mínimo com margem de 60%</dt><dd>R$&nbsp;15</dd></div>
         <div><dt>Faixa de venda citada no livro</dt><dd>R$&nbsp;18 a R$&nbsp;24</dd></div>
       </dl>
-      <p class="veredito-fecho">Essa conta está no livro 1. Os outros 4 fazem a mesma coisa com massas, salgados, potes e pães.</p>
-      <a class="botao js-comprar" data-local="olhometro" href="#oferta">Quero as 25 contas por R$&nbsp;97</a>
+      <p class="veredito-fecho">Essa conta está no livro 1. Os outros 4 fazem a mesma coisa com massas, salgados, potes e pães, e o e-book de Natal faz com chocotone, panetone, pavê e cestas.</p>
+      <a class="botao" data-local="olhometro" href="#ofertas">Quero as contas certas para o Natal</a>
     </div>
   </div>
 </section>
 
-<!-- CENA 3 · OS 5 LIVROS (trilho) -->
-<section class="livros" data-fx-fixa data-fx-altura="3.2" data-fx-fundo="#F3EBDD" data-fx-tinta="#221B14" aria-labelledby="livros-titulo">
+<!-- CENA 3 · OS LIVROS (trilho) -->
+<section class="livros" data-fx-fixa data-fx-altura="3.8" data-fx-fundo="#F3EBDD" data-fx-tinta="#221B14" aria-labelledby="livros-titulo">
   <div class="fx-palco">
     <div class="livros-palco">
       <div class="livros-cabeca">
         <p class="rotulo">O que vem no pacote</p>
-        <h2 id="livros-titulo">Um cardápio inteiro, em 5 livros.</h2>
+        <h2 id="livros-titulo">Um cardápio inteiro, e a ceia de quebra.</h2>
       </div>
       <div class="livros-trilho" data-fx="trilho">
+        <article class="livro livro-natal" style="--capa:#8A1F14">
+          <div class="capa capa-natal" role="img" aria-label="Capa do e-book Encomendas de Natal da Cozinha Lucrativa">
+            <span class="capa-estrela" aria-hidden="true">✦</span>
+            <span class="capa-n">Natal</span>
+            <h3>Encomendas de Natal</h3>
+            <span class="capa-marca">Cozinha Lucrativa</span>
+            <span class="capa-pe">Chocotone, panetone, pavê, rabanada, biscoitos, salpicão e cestas</span>
+          </div>
+          <div class="livro-info">
+            <p class="livro-n">E-book novo · só no Premium Natal</p>
+            <h3 class="livro-titulo">Encomendas de Natal</h3>
+            <span class="etiqueta etiqueta-natal">Novo</span>
+            <ul><li>Chocotone Trufado</li><li>Panetone Caseiro de Frutas</li><li>Pavê no Pote</li><li>Rabanada Recheada de Forno</li><li>Biscoitos Amanteigados para Presente</li><li>Salpicão da Ceia</li></ul>
+            <p class="margem">Mais: como montar e precificar cestas de Natal, e o calendário de encomendas de 1 a 24/12.</p>
+          </div>
+        </article>
         <article class="livro" style="--capa:#B5401B">
           <img class="capa-img" src="assets/capas/1-bolos-e-doces-capa.jpg" alt="Capa do livro 1 da Cozinha Lucrativa: Bolos e Doces de Alta Margem" width="640" height="905" loading="lazy">
           <div class="livro-info">
@@ -250,8 +267,24 @@ document.addEventListener('click',function(ev){
   <p class="ia ia-faixa">Denise é uma personagem virtual criada com IA. A história dela é narrativa da personagem.</p>
 </section>
 
-<!-- CENA 5 · PICO · A BALANÇA DO PREÇO -->
-<section class="pico js-pico" id="oferta" data-fx-fixa data-fx-altura="5" data-fx-fundo="#F3EBDD" data-fx-tinta="#221B14" aria-labelledby="pico-titulo">
+<!-- CENA 5 · CALENDÁRIO DE ENCOMENDAS -->
+<section class="calendario" id="calendario" data-fx-fundo="#FBF6EC" data-fx-tinta="#221B14" aria-labelledby="calendario-titulo">
+  <div class="cal-cabeca">
+    <p class="rotulo" data-fx="surgir">Amostra do e-book de Natal</p>
+    <h2 id="calendario-titulo" data-fx="subir">Ainda dá tempo. Mas o Natal tem calendário.</h2>
+    <p class="cal-sub" data-fx="subir" data-fx-atraso="120">Quem divulga o cardápio na primeira semana fecha a agenda antes do dia 20. Quem deixa para depois disputa a última fornada. O e-book traz o calendário dia a dia; aqui vai o resumo.</p>
+  </div>
+  <ol class="cal-semanas">
+    <li data-fx="subir"><span class="cal-datas">até 7/12</span><b>Cardápio na rua</b>Foto, preço calculado e mensagem de WhatsApp para a sua lista. Biscoitos de presente para empresas e professoras saem primeiro.</li>
+    <li data-fx="subir" data-fx-atraso="100"><span class="cal-datas">8 a 14/12</span><b>Encomendas fechadas com sinal</b>Pedido só entra com 50% pago. Teste de fornada do chocotone e compra de insumos de uma vez só.</li>
+    <li data-fx="subir" data-fx-atraso="200"><span class="cal-datas">15 a 20/12</span><b>Produção do que dura</b>Biscoitos, chocotones e panetones, que aguentam a semana embalados. Dia 20 fecha a agenda.</li>
+    <li data-fx="subir" data-fx-atraso="300"><span class="cal-datas">21 a 24/12</span><b>O que vai para a ceia</b>Pavê, salpicão e rabanada, feitos perto da entrega, com rota de retirada organizada por horário.</li>
+  </ol>
+  <p class="cal-nota">Datas sugeridas no e-book. Você adapta à sua cozinha e à sua clientela.</p>
+</section>
+
+<!-- CENA 6 · PICO · A BALANÇA DO PREÇO -->
+<section class="pico js-pico" id="balanca" data-fx-fixa data-fx-altura="5" data-fx-fundo="#F3EBDD" data-fx-tinta="#221B14" aria-labelledby="pico-titulo">
   <div class="fx-palco">
     <div class="pico-palco">
       <div class="pico-texto">
@@ -260,8 +293,8 @@ document.addEventListener('click',function(ev){
         <p class="pico-conta js-pico-conta" aria-hidden="true">Livros na balança: <b class="js-pico-n">0</b> de 5</p>
         <div class="pico-final js-pico-final">
           <p class="pico-economia">Você economiza <b>R$&nbsp;138</b>. Sai a <b>R$&nbsp;19,40</b> por livro.</p>
-          <a class="botao botao-grande js-comprar" data-local="pico" href="#fechamento">Quero os 5 livros por R$&nbsp;97</a>
-          <p class="garantia-mini">Garantia de 7 dias pela Hotmart · até 20/12, 23h59</p>
+          <a class="botao botao-grande" data-local="pico" href="#ofertas">Ver as 2 ofertas de Natal</a>
+          <p class="garantia-mini">Garantia de 7 dias · <span class="js-prazo-curto">oferta até 24/12, 23h59</span></p>
         </div>
       </div>
 
@@ -284,72 +317,104 @@ document.addEventListener('click',function(ev){
           </div>
         </div>
         <div class="adesivo adesivo-pico js-adesivo">
-          <small>Black Friday</small>
+          <small>No Natal</small>
           <span><em>R$</em>97</span>
           <small>os 5 livros</small>
         </div>
       </div>
     </div>
   </div>
-  <p class="sr-only">Separados, os 5 livros custam R$&nbsp;235 (5 × R$&nbsp;47). No pacote de Black Friday, os 5 saem por R$&nbsp;97: economia de R$&nbsp;138, R$&nbsp;19,40 por livro.</p>
+  <p class="sr-only">Separados, os 5 livros custam R$&nbsp;235 (5 × R$&nbsp;47). No Natal Lucrativo, os 5 saem por R$&nbsp;97: economia de R$&nbsp;138, R$&nbsp;19,40 por livro.</p>
 </section>
 
-<!-- CENA 6 · O QUE VEM EM CADA LIVRO -->
+<!-- CENA 7 · O QUE VEM EM CADA LIVRO -->
 <section class="conteudo" data-fx-fundo="#FBF6EC" data-fx-tinta="#221B14" aria-labelledby="conteudo-titulo">
   <div class="numeros">
-    <div><span class="num" data-fx="contar" data-fx-fim="5">5</span><span class="num-rot">livros</span></div>
-    <div><span class="num" data-fx="contar" data-fx-fim="115">115</span><span class="num-rot">páginas</span></div>
-    <div><span class="num" data-fx="contar" data-fx-fim="25">25</span><span class="num-rot">receitas em gramas</span></div>
-    <div><span class="num" data-fx="contar" data-fx-fim="25">25</span><span class="num-rot">mensagens prontas de WhatsApp</span></div>
+    <div><span class="num" data-fx="contar" data-fx-fim="6">6</span><span class="num-rot">livros no Premium Natal</span></div>
+    <div><span class="num" data-fx="contar" data-fx-fim="31">31</span><span class="num-rot">receitas em gramas</span></div>
+    <div><span class="num" data-fx="contar" data-fx-fim="31">31</span><span class="num-rot">mensagens prontas de WhatsApp</span></div>
+    <div><span class="num" data-fx="contar" data-fx-fim="24">24</span><span class="num-rot">dias no calendário de encomendas</span></div>
   </div>
 
   <div class="conteudo-grade">
     <h2 id="conteudo-titulo" data-fx="subir">Cada livro segue o mesmo caminho: da balança até a mensagem de venda.</h2>
     <ol class="caminho">
       <li data-fx="subir"><b>Balança e insumos.</b> Equipamentos, compra de ingredientes e a matemática de cada grama.</li>
-      <li data-fx="subir"><b>5 receitas campeãs.</b> Uma por página, com rendimento, validade, margem e o ponto crítico de cada uma.</li>
+      <li data-fx="subir"><b>Receitas campeãs.</b> Uma por página, com rendimento, validade, margem e o ponto crítico de cada uma.</li>
       <li data-fx="subir"><b>Preço que não dá prejuízo.</b> A fórmula com gás, embalagem e a sua hora de trabalho, e uma calculadora dentro do livro.</li>
       <li data-fx="subir"><b>Embalagem e rótulo.</b> O que aumenta o valor percebido e um gerador de rótulos.</li>
-      <li data-fx="subir"><b>Venda pelo WhatsApp.</b> 5 mensagens prontas: apresentação, cardápio, kits, pós-venda e fidelização.</li>
+      <li data-fx="subir"><b>Venda pelo WhatsApp.</b> Mensagens prontas: apresentação, cardápio, kits, pós-venda e fidelização.</li>
       <li data-fx="subir"><b>Plano de 7 dias.</b> Um checklist para sair do livro e ir para a primeira encomenda.</li>
     </ol>
   </div>
 </section>
 
-<!-- CENA 7 · FECHAMENTO -->
-<section class="fechamento" id="fechamento" data-fx-fundo="#B5360F" data-fx-tinta="#FBF6EC" aria-labelledby="fechamento-titulo">
-  <div class="fecho-oferta">
-    <h2 id="fechamento-titulo" data-fx="subir">Os 5 livros da Cozinha Lucrativa.</h2>
-    <div class="leque" aria-hidden="true">
-      <img src="assets/capas/1-bolos-e-doces-capa.jpg" alt="" width="640" height="905" loading="lazy">
-      <img src="assets/capas/2-massas-e-molhos-capa.jpg" alt="" width="640" height="905" loading="lazy">
-      <img src="assets/capas/3-salgados-capa.jpg" alt="" width="640" height="905" loading="lazy">
-      <img src="assets/capas/4-sobremesas-de-pote-capa.jpg" alt="" width="640" height="905" loading="lazy">
-      <img src="assets/capas/5-paes-artesanais-capa.jpg" alt="" width="640" height="905" loading="lazy">
-    </div>
-    <div class="fecho-preco" data-fx="crescer">
-      <p class="de">De <s>R$&nbsp;235</s></p>
-      <p class="por"><span class="moeda">R$</span>97</p>
-      <p class="por-legenda">pagamento único · acesso pela Hotmart</p>
-    </div>
-    <div class="js-aberta">
-      <a class="botao botao-claro botao-grande js-comprar" data-local="fechamento" href="#fechamento">Quero os 5 livros por R$&nbsp;97</a>
-      <p class="fecho-prazo">Preço de Black Friday até 20 de dezembro de 2026, às 23h59 (Brasília). Depois, cada livro volta a R$&nbsp;47.</p>
-    </div>
-    <p class="js-encerrada encerrada" hidden>A Black Friday terminou em 20 de dezembro de 2026, às 23h59. Cada livro segue à venda por R$&nbsp;47.</p>
-    <div class="garantia">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="20" fill="currentColor">7</text></svg>
-      <p><b>7 dias de garantia.</b> Abriu, leu e não serviu para você? Peça o reembolso pela Hotmart dentro de 7 dias e recebe o valor de volta.</p>
+<!-- CENA 8 · OFERTAS -->
+<section class="fechamento" id="ofertas" data-fx-fundo="#B5360F" data-fx-tinta="#FBF6EC" aria-labelledby="ofertas-titulo">
+  <div class="ofertas-cabeca">
+    <h2 id="ofertas-titulo" data-fx="subir">Escolha como você entra no Natal.</h2>
+    <div class="contagem js-contagem" aria-live="off">
+      <p class="contagem-rotulo js-contagem-rotulo">A oferta de Natal termina em</p>
+      <div class="contagem-numeros" role="timer">
+        <span><b class="js-cd-d">00</b><small>dias</small></span>
+        <span><b class="js-cd-h">00</b><small>horas</small></span>
+        <span><b class="js-cd-m">00</b><small>min</small></span>
+        <span><b class="js-cd-s">00</b><small>seg</small></span>
+      </div>
+      <p class="contagem-data js-contagem-data">24 de dezembro, 23h59 (Brasília)</p>
     </div>
   </div>
 
-  <div class="duvidas">
-    <h3>Dúvidas rápidas</h3>
-    <details><summary>Como recebo os livros?</summary><p>Pela Hotmart. Depois que o pagamento é confirmado, o acesso chega no seu e-mail.</p></details>
-    <details><summary>É livro impresso?</summary><p>Não. São e-books interativos para ler no celular ou no computador, com calculadora de preço e gerador de rótulos dentro.</p></details>
-    <details><summary>Preciso ter curso de confeitaria?</summary><p>Não. Você começa com a cozinha que já tem. O único investimento que o livro 1 chama de obrigatório é uma balança de cozinha digital.</p></details>
-    <details><summary>Posso comprar só um livro?</summary><p>Pode: cada livro custa R$&nbsp;47. Na Black Friday, os 5 juntos saem por R$&nbsp;97.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Hotmart. Pede o reembolso e recebe o valor de volta.</p></details>
+  <div class="ofertas">
+    <article class="oferta" aria-labelledby="oferta-combo">
+      <p class="oferta-tag">Combo</p>
+      <h3 id="oferta-combo">Os 5 livros</h3>
+      <ul class="oferta-lista">
+        <li>Bolos e Doces de Alta Margem</li>
+        <li>Massas e Molhos Artesanais</li>
+        <li>Salgados e Confeitaria Salgada</li>
+        <li>Sobremesas de Pote e Vitrine</li>
+        <li>Pães Artesanais e Fermentação Natural</li>
+        <li class="bonus"><b>Bônus:</b> Planilha de Preço Lucrativo</li>
+      </ul>
+      <p class="oferta-de">Separados <s>R$&nbsp;235</s></p>
+      <p class="oferta-por"><span class="moeda">R$</span>97</p>
+      <p class="oferta-legenda">pagamento único · R$&nbsp;19,40 por livro</p>
+      <a class="botao botao-claro botao-grande js-checkout" data-oferta="combo" data-local="oferta-combo" href="#ofertas">Quero os 5 livros</a>
+    </article>
+
+    <article class="oferta oferta-destaque" aria-labelledby="oferta-premium">
+      <p class="oferta-selo">Completo para o Natal</p>
+      <p class="oferta-tag">Premium Natal</p>
+      <h3 id="oferta-premium">Os 5 livros + Encomendas de Natal</h3>
+      <ul class="oferta-lista">
+        <li>Tudo do Combo, com a Planilha de Preço Lucrativo</li>
+        <li class="bonus"><b>E-book Encomendas de Natal:</b> 6 receitas em gramas com preço calculado</li>
+        <li class="bonus"><b>Cestas de Natal:</b> como montar e precificar</li>
+        <li class="bonus"><b>Calendário de encomendas</b> de 1 a 24/12</li>
+        <li class="bonus"><b>Kit de rótulos de Natal</b> e 6 mensagens prontas de WhatsApp</li>
+      </ul>
+      <p class="oferta-de">Separados <s>R$&nbsp;282</s></p>
+      <p class="oferta-por"><span class="moeda">R$</span>147</p>
+      <p class="oferta-legenda">pagamento único · só R$&nbsp;50 a mais que o Combo</p>
+      <a class="botao botao-grande js-checkout" data-oferta="premium" data-local="oferta-premium" href="#ofertas">Quero o Premium Natal</a>
+    </article>
+  </div>
+
+  <div class="fecho-rodape">
+    <div class="garantia">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="20" fill="currentColor">7</text></svg>
+      <p><b>7 dias de garantia.</b> Abriu, leu e não serviu para você? Peça o reembolso dentro de 7 dias e recebe o valor de volta.</p>
+    </div>
+
+    <div class="duvidas">
+      <h3>Dúvidas rápidas</h3>
+      <details><summary>Qual a diferença entre o Combo e o Premium Natal?</summary><p>O Combo traz os 5 livros e a Planilha de Preço Lucrativo. O Premium Natal traz tudo isso e o e-book novo de Encomendas de Natal, com 6 receitas, cestas, calendário, rótulos e mensagens de Natal.</p></details>
+      <details><summary>Dá tempo de vender ainda neste Natal?</summary><p>Dá. O e-book de Natal traz um calendário de 1 a 24/12. As receitas que duram, como biscoitos, chocotone e panetone, podem ser feitas com uma semana de antecedência.</p></details>
+      <details><summary>Como recebo os livros?</summary><p>Depois que o pagamento é confirmado, o acesso chega no seu e-mail. Os livros são e-books interativos para ler no celular ou no computador, e vêm também em PDF.</p></details>
+      <details><summary>Preciso ter curso de confeitaria?</summary><p>Não. Você começa com a cozinha que já tem. O único investimento que o livro 1 chama de obrigatório é uma balança de cozinha digital.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e recebe o valor de volta.</p></details>
+    </div>
   </div>
 </section>
 
@@ -357,13 +422,13 @@ document.addEventListener('click',function(ev){
   <p class="rodape-marca">Cozinha Lucrativa</p>
   <p>Educação culinária e negócios de cozinha. Os números das receitas são cálculos didáticos dos livros, não promessa de renda.</p>
   <p>Denise é uma personagem virtual criada com IA.</p>
-  <p>Preços em reais. Oferta válida até 20/12/2026, às 23h59, horário de Brasília. Venda e entrega pela Hotmart.</p>
+  <p>Preços em reais. <span class="js-prazo-rodape">Oferta de Natal válida até 24/12/2026, às 23h59, horário de Brasília.</span> Pagamento e entrega pela Wiapy.</p>
 </footer>
 
 <!-- barra de compra no celular -->
 <div class="barra js-barra" aria-hidden="true">
   <p><s>R$&nbsp;235</s> <b>R$&nbsp;97</b> <span>os 5 livros</span></p>
-  <a class="botao js-comprar" data-local="barra" href="#fechamento" tabindex="-1">Quero</a>
+  <a class="botao" data-local="barra" href="#ofertas" tabindex="-1">Ver ofertas</a>
 </div>
 
 </body>

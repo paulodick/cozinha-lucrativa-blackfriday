@@ -1,0 +1,113 @@
+/* Natal Lucrativo · camada da campanha sobre style.css */
+
+/* ---------- abertura ---------- */
+.adesivo-natal { background: #8A1F14; color: #FBF6EC; }
+.adesivo-natal span { font-size: 34px; }
+
+/* ---------- capa do e-book de Natal (desenhada em CSS) ---------- */
+.capa-natal {
+  background:
+    radial-gradient(circle at 85% 12%, rgba(240,182,90,.35) 0 10%, transparent 11%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 14px, transparent 14px 28px),
+    var(--capa);
+}
+.capa-natal .capa-n { font-size: clamp(56px, 6.4vw, 92px); color: #F0B65A; }
+.capa-natal h3 { color: #FBF6EC; }
+.capa-estrela { position: absolute; right: 26px; top: 18px; font-size: 34px; color: #F0B65A; }
+.etiqueta-natal { background: #F0B65A; }
+
+/* ---------- calendário de encomendas ---------- */
+.calendario { padding: clamp(96px, 11vw, 168px) var(--gutter); max-width: 1440px; margin: 0 auto; }
+.cal-cabeca { max-width: 900px; }
+.calendario h2 { font-size: clamp(36px, 4.8vw, 72px); }
+.cal-sub { margin-top: 24px; font-size: 19px; color: var(--suave); max-width: 60ch; }
+.cal-semanas {
+  list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  border-top: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta);
+}
+.cal-semanas li { padding: 28px 24px 32px; border-left: 1px dashed var(--linha); font-size: 17px; line-height: 1.45; color: var(--suave); }
+.cal-semanas li:first-child { border-left: 0; padding-left: 0; }
+.cal-semanas b { display: block; color: var(--tinta); font-size: 22px; line-height: 1.2; margin: 12px 0 8px; }
+.cal-datas {
+  display: inline-block; font-family: var(--display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1;
+  color: var(--acento);
+}
+.cal-semanas li:last-child .cal-datas { color: #8A1F14; }
+.cal-nota { margin-top: 20px; font-size: 14px; color: var(--suave); }
+
+/* ---------- ofertas ---------- */
+.fechamento#ofertas { display: block; }
+.ofertas-cabeca { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.ofertas-cabeca h2 { max-width: 13ch; }
+
+.contagem { justify-self: end; text-align: right; }
+.contagem[hidden] { display: none; }
+.contagem-rotulo { font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.contagem-numeros { display: flex; gap: 10px; margin-top: 12px; justify-content: flex-end; }
+.contagem-numeros span {
+  display: grid; justify-items: center; min-width: 76px; padding: 12px 8px 10px;
+  background: var(--superficie); color: var(--tinta); border-radius: 12px; box-shadow: 4px 4px 0 var(--tinta);
+}
+.contagem-numeros b { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-variant-numeric: tabular-nums; }
+.contagem-numeros small { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-top: 4px; }
+.contagem-data { margin-top: 10px; font-size: 14px; opacity: .9; }
+
+.ofertas {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(48px, 6vw, 80px); align-items: stretch;
+}
+.oferta {
+  position: relative; display: flex; flex-direction: column;
+  background: rgba(251, 246, 236, .08); border: 2px solid rgba(251, 246, 236, .5); border-radius: 22px;
+  padding: clamp(24px, 3vw, 40px);
+}
+.oferta-destaque { background: var(--superficie); color: var(--tinta); border-color: var(--superficie); box-shadow: 12px 12px 0 var(--tinta); }
+.oferta-selo {
+  position: absolute; top: -18px; right: 24px; margin: 0;
+  background: #F0B65A; color: var(--tinta); font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 999px; border: 2px solid var(--tinta); transform: rotate(2deg);
+}
+.oferta-tag { font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.oferta-destaque .oferta-tag { color: var(--acento); opacity: 1; }
+.oferta h3 { font-size: clamp(28px, 2.8vw, 40px); margin-top: 8px; }
+.oferta-lista { list-style: none; padding: 0; margin: 24px 0; border-top: 2px solid currentColor; }
+.oferta-lista li { padding: 10px 0 10px 28px; border-bottom: 1px dashed rgba(251,246,236,.4); position: relative; font-size: 17px; line-height: 1.35; }
+.oferta-destaque .oferta-lista li { border-bottom-color: var(--linha); }
+.oferta-lista li::before { content: "✓"; position: absolute; left: 2px; top: 10px; font-weight: 800; }
+.oferta-lista li.bonus::before { content: "✦"; color: #F0B65A; }
+.oferta-destaque .oferta-lista li.bonus::before { color: var(--acento); }
+.oferta-de { margin-top: auto; font-weight: 700; font-size: 20px; }
+.oferta-de s { text-decoration-color: currentColor; }
+.oferta-por { font-family: var(--display); font-size: clamp(80px, 8vw, 128px); line-height: .9; letter-spacing: -.03em; margin-top: 4px; }
+.oferta-destaque .oferta-por { color: var(--acento); }
+.oferta-legenda { font-weight: 700; font-size: 16px; margin: 8px 0 24px; opacity: .9; }
+.oferta .botao { align-self: stretch; text-align: center; justify-content: center; }
+
+.fecho-rodape { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); align-items: start; }
+.fecho-rodape .garantia { margin-top: 0; }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 900px) {
+  .adesivo-natal span { font-size: 26px; }
+  .cal-semanas { grid-template-columns: 1fr 1fr; }
+  .cal-semanas li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cal-semanas li:nth-child(n+3) { border-top: 1px dashed var(--linha); }
+  .cal-semanas li { padding: 20px 16px 24px; font-size: 15px; }
+  .cal-semanas b { font-size: 18px; }
+
+  .ofertas-cabeca { grid-template-columns: 1fr; }
+  .contagem { justify-self: start; text-align: left; }
+  .contagem-numeros { justify-content: flex-start; gap: 8px; }
+  .contagem-numeros span { min-width: 0; flex: 1; padding: 10px 4px 8px; }
+
+  .ofertas { grid-template-columns: 1fr; gap: 40px; }
+  .oferta-destaque { order: -1; box-shadow: 6px 6px 0 var(--tinta); }
+  .oferta-lista li { font-size: 15px; }
+  .fecho-rodape { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .cal-semanas { grid-template-columns: 1fr; }
+  .cal-semanas li, .cal-semanas li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cal-semanas li:nth-child(n+2) { border-top: 1px dashed var(--linha); }
+}
