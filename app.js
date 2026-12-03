@@ -5,9 +5,9 @@
 
   /* ================= CONFIGURAÇÃO (preencha antes de publicar) ================= */
   var CHECKOUT = {
-    combo:   "https://pay.wiapy.com/fejhjrEwQkKo"   // checkout Wiapy · combo (5 livros + planilha) · R$ 97
+    combo:   "https://pay.wiapy.com/fejhjrEwQkKo"   // checkout Wiapy · combo (5 livros + planilha) · R$ 80
   };
-  var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "combo-dez-2026" };
+  var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "combo-2027" };
   /* ============================================================================ */
 
   var doc = document;
@@ -203,7 +203,7 @@
         }
         ultimoN = n;
       }
-      if (p >= 0.68) setTitulo("No combo, os 5 saem por R$\u00A097.");
+      if (p >= 0.68) setTitulo("No combo, os 5 saem por R$\u00A080.");
       else if (n === N) setTitulo("Os 5 separados: R$\u00A0235.");
       else if (n > 0) setTitulo("Separados, eles vão somando…");
       else setTitulo("Cada livro custa R$\u00A047.");

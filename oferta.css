@@ -1,11 +1,5 @@
 /* Cozinha Lucrativa · camada da oferta sobre style.css */
 
-/* ---------- bônus de fim de ano ---------- */
-.adesivo-natal { background: #8A1F14; color: #FBF6EC; }
-.adesivo-natal span { font-size: 34px; }
-.etiqueta-natal { background: #F0B65A; }
-.oferta-prazo { font-size: 14px; margin: -12px 0 20px; opacity: .85; }
-
 /* ---------- ofertas ---------- */
 .fechamento#ofertas { display: block; }
 .ofertas-cabeca { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
@@ -59,7 +53,6 @@
 
 /* ---------- responsivo ---------- */
 @media (max-width: 900px) {
-  .adesivo-natal span { font-size: 26px; }
 
   .ofertas-cabeca { grid-template-columns: 1fr; }
   .contagem { justify-self: start; text-align: left; }
