@@ -1,16 +1,13 @@
-/* Natal Lucrativo · Cozinha Lucrativa — comportamento próprio da página
+/* Cozinha Lucrativa — comportamento próprio da página
    (o motor sites-incriveis.js cuida das revelações, trilho, contadores e fundo) */
 (function () {
   "use strict";
 
   /* ================= CONFIGURAÇÃO (preencha antes de publicar) ================= */
   var CHECKOUT = {
-    combo:   "https://pay.wiapy.com/fejhjrEwQkKo",   // checkout Wiapy · Natal Lucrativo (5 livros + planilha) · R$ 97
-    premium: "https://pay.wiapy.com/swDxWG22wQ"    // checkout Wiapy · Premium Natal (5 livros + Encomendas de Natal) · R$ 147
+    combo:   "https://pay.wiapy.com/fejhjrEwQkKo"   // checkout Wiapy · combo (5 livros + planilha) · R$ 97
   };
-  var NATAL_FIM     = new Date("2026-12-24T23:59:59-03:00"); // fim da fase Natal
-  var REVEILLON_FIM = new Date("2027-01-01T23:59:59-03:00"); // fim da fase "última chance"
-  var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "natal-2026" };
+  var UTM_PADRAO = { utm_source: "site", utm_medium: "landing-page", utm_campaign: "combo-dez-2026" };
   /* ============================================================================ */
 
   var doc = document;
@@ -33,51 +30,6 @@
     if (base) { a.href = montarCheckout(base, a.dataset.local || "pagina"); }
     else { console.info("[Cozinha Lucrativa] checkout '" + a.dataset.oferta + "' vazio: o botão fica na seção de ofertas."); }
   });
-
-  /* ---------- fases da campanha: Natal → última chance → encerrada ---------- */
-  var agora = new Date();
-  var fase = agora <= NATAL_FIM ? "natal" : (agora <= REVEILLON_FIM ? "reveillon" : "encerrada");
-  doc.documentElement.dataset.fase = fase;
-  var fimAtual = fase === "natal" ? NATAL_FIM : REVEILLON_FIM;
-
-  if (fase === "reveillon") {
-    var tf = $(".js-titulo-fase");
-    if (tf) tf.textContent = "Última chance: comece 2027 vendendo o que você já faz bem.";
-    $$(".js-prazo-curto").forEach(function (el) { el.textContent = "última chance até 01/01, 23h59"; });
-    var rot = $(".js-contagem-rotulo"); if (rot) rot.textContent = "Última chance: a oferta termina em";
-    var dat = $(".js-contagem-data"); if (dat) dat.textContent = "1º de janeiro, 23h59 (Brasília)";
-    var rod = $(".js-prazo-rodape"); if (rod) rod.textContent = "Oferta válida até 01/01/2027, às 23h59, horário de Brasília.";
-  }
-
-  function textoFaltam() {
-    if (fase === "encerrada") return "Cozinha Lucrativa";
-    var dias = Math.ceil((fimAtual - new Date()) / 86400000);
-    var ate = fase === "natal" ? "até 24/12" : "até 01/01";
-    return dias <= 1 ? "último dia: até 23h59" : "faltam " + dias + " dias · " + ate;
-  }
-  $$(".js-faltam").forEach(function (el) { el.textContent = textoFaltam(); });
-
-  /* ---------- contagem regressiva real ---------- */
-  var contagem = $(".js-contagem");
-  if (contagem) {
-    if (fase === "encerrada") { contagem.hidden = true; }
-    else {
-      var dois = function (n) { return (n < 10 ? "0" : "") + n; };
-      var cd = { d: $(".js-cd-d"), h: $(".js-cd-h"), m: $(".js-cd-m"), s: $(".js-cd-s") };
-      var relogio;
-      var tique = function () {
-        var resta = Math.max(0, fimAtual - new Date());
-        var seg = Math.floor(resta / 1000);
-        cd.d.textContent = dois(Math.floor(seg / 86400));
-        cd.h.textContent = dois(Math.floor(seg % 86400 / 3600));
-        cd.m.textContent = dois(Math.floor(seg % 3600 / 60));
-        cd.s.textContent = dois(seg % 60);
-        if (resta === 0 && relogio) { clearInterval(relogio); }
-      };
-      tique();
-      relogio = setInterval(tique, 1000);
-    }
-  }
 
   /* ---------- vídeos da Denise ---------- */
   var videos = $$(".js-video");
@@ -251,7 +203,7 @@
         }
         ultimoN = n;
       }
-      if (p >= 0.68) setTitulo("No Natal Lucrativo, os 5 saem por R$\u00A097.");
+      if (p >= 0.68) setTitulo("No combo, os 5 saem por R$\u00A097.");
       else if (n === N) setTitulo("Os 5 separados: R$\u00A0235.");
       else if (n > 0) setTitulo("Separados, eles vão somando…");
       else setTitulo("Cada livro custa R$\u00A047.");
@@ -296,7 +248,7 @@
     var visiveis = new Set();
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
-      barra.classList.toggle("ativa", visiveis.size === 0 && fase !== "encerrada");
+      barra.classList.toggle("ativa", visiveis.size === 0);
     });
     [".abertura", ".js-pico", ".fechamento", ".js-cupom"].forEach(function (s) { var el = $(s); if (el) io.observe(el); });
   }

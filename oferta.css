@@ -1,40 +1,10 @@
-/* Natal Lucrativo · camada da campanha sobre style.css */
+/* Cozinha Lucrativa · camada da oferta sobre style.css */
 
-/* ---------- abertura ---------- */
+/* ---------- bônus de fim de ano ---------- */
 .adesivo-natal { background: #8A1F14; color: #FBF6EC; }
 .adesivo-natal span { font-size: 34px; }
-
-/* ---------- capa do e-book de Natal (desenhada em CSS) ---------- */
-.capa-natal {
-  background:
-    radial-gradient(circle at 85% 12%, rgba(240,182,90,.35) 0 10%, transparent 11%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 14px, transparent 14px 28px),
-    var(--capa);
-}
-.capa-natal .capa-n { font-size: clamp(56px, 6.4vw, 92px); color: #F0B65A; }
-.capa-natal h3 { color: #FBF6EC; }
-.capa-estrela { position: absolute; right: 26px; top: 18px; font-size: 34px; color: #F0B65A; }
 .etiqueta-natal { background: #F0B65A; }
-
-/* ---------- calendário de encomendas ---------- */
-.calendario { padding: clamp(96px, 11vw, 168px) var(--gutter); max-width: 1440px; margin: 0 auto; }
-.cal-cabeca { max-width: 900px; }
-.calendario h2 { font-size: clamp(36px, 4.8vw, 72px); }
-.cal-sub { margin-top: 24px; font-size: 19px; color: var(--suave); max-width: 60ch; }
-.cal-semanas {
-  list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
-  border-top: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta);
-}
-.cal-semanas li { padding: 28px 24px 32px; border-left: 1px dashed var(--linha); font-size: 17px; line-height: 1.45; color: var(--suave); }
-.cal-semanas li:first-child { border-left: 0; padding-left: 0; }
-.cal-semanas b { display: block; color: var(--tinta); font-size: 22px; line-height: 1.2; margin: 12px 0 8px; }
-.cal-datas {
-  display: inline-block; font-family: var(--display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1;
-  color: var(--acento);
-}
-.cal-semanas li:last-child .cal-datas { color: #8A1F14; }
-.cal-nota { margin-top: 20px; font-size: 14px; color: var(--suave); }
+.oferta-prazo { font-size: 14px; margin: -12px 0 20px; opacity: .85; }
 
 /* ---------- ofertas ---------- */
 .fechamento#ofertas { display: block; }
@@ -54,7 +24,7 @@
 .contagem-data { margin-top: 10px; font-size: 14px; opacity: .9; }
 
 .ofertas {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(24px, 3vw, 40px);
+  display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: clamp(24px, 3vw, 40px);
   margin-top: clamp(48px, 6vw, 80px); align-items: stretch;
 }
 .oferta {
@@ -90,11 +60,6 @@
 /* ---------- responsivo ---------- */
 @media (max-width: 900px) {
   .adesivo-natal span { font-size: 26px; }
-  .cal-semanas { grid-template-columns: 1fr 1fr; }
-  .cal-semanas li:nth-child(3) { border-left: 0; padding-left: 0; }
-  .cal-semanas li:nth-child(n+3) { border-top: 1px dashed var(--linha); }
-  .cal-semanas li { padding: 20px 16px 24px; font-size: 15px; }
-  .cal-semanas b { font-size: 18px; }
 
   .ofertas-cabeca { grid-template-columns: 1fr; }
   .contagem { justify-self: start; text-align: left; }
@@ -105,9 +70,4 @@
   .oferta-destaque { order: -1; box-shadow: 6px 6px 0 var(--tinta); }
   .oferta-lista li { font-size: 15px; }
   .fecho-rodape { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .cal-semanas { grid-template-columns: 1fr; }
-  .cal-semanas li, .cal-semanas li:nth-child(3) { border-left: 0; padding-left: 0; }
-  .cal-semanas li:nth-child(n+2) { border-top: 1px dashed var(--linha); }
 }
